@@ -7,22 +7,25 @@ const movesEl = document.querySelector("#moves");
 const undoEl = document.querySelector("#undo");
 const statusEl = document.querySelector("#status");
 const logEl = document.querySelector("#log");
+const introEl = document.querySelector("#intro");
+const scorePopEl = document.querySelector("#score-pop");
 
 let game = startGame();
 let moves = 0;
 let history = [];
+let introOpen = true;
 
 function totalOf(grid) {
   return grid.flat().reduce((sum, value) => sum + value, 0);
 }
 
-function render() {
+function render(celebrate = false) {
   boardEl.replaceChildren();
   for (let r = 0; r < 4; r += 1) {
     for (let c = 0; c < 4; c += 1) {
       const cell = document.createElement("div");
       const value = game.grid[r][c];
-      cell.className = "cell";
+      cell.className = celebrate && value !== 0 ? "cell arrive" : "cell";
       cell.dataset.value = String(value);
       cell.textContent = value === 0 ? "" : String(value);
       cell.setAttribute("aria-label", value === 0 ? `Empty row ${r + 1} column ${c + 1}` : `${value}, row ${r + 1}, column ${c + 1}`);
@@ -38,8 +41,26 @@ function render() {
     : "Swipe, or use the arrow keys.";
 }
 
+function showScoreGain(amount) {
+  if (amount <= 0) return;
+  scorePopEl.textContent = `+${amount}`;
+  scorePopEl.classList.remove("show");
+  scoreEl.classList.remove("bump");
+  boardEl.classList.remove("scored");
+  void scorePopEl.offsetWidth;
+  scorePopEl.classList.add("show");
+  scoreEl.classList.add("bump");
+  boardEl.classList.add("scored");
+}
+
+function setIntroOpen(open) {
+  introOpen = open;
+  introEl.hidden = !open;
+  if (!open) sessionStorage.setItem("carry-intro-seen", "1");
+}
+
 function applyMove(direction) {
-  if (game.over) return;
+  if (introOpen || game.over) return;
   const result = moveGrid(game.grid, direction);
   if (!result.moved) return;
   history.push({ grid: cloneGrid(game.grid), score: game.score, moves, over: game.over });
@@ -50,7 +71,8 @@ function applyMove(direction) {
   game.over = !canMove(game.grid);
   const carryNote = result.notes.length ? result.notes.join(" · ") : "Tiles slid.";
   logEl.textContent = carryNote;
-  render();
+  render(result.score > 0);
+  showScoreGain(result.score);
 }
 
 function undo() {
@@ -83,6 +105,13 @@ window.addEventListener("keydown", (event) => {
     ArrowUp: "up",
     ArrowDown: "down",
   };
+  if (introOpen) {
+    if (event.key === "Escape" || event.key === "Enter") {
+      event.preventDefault();
+      setIntroOpen(false);
+    }
+    return;
+  }
   const direction = map[event.key];
   if (!direction) return;
   event.preventDefault();
@@ -97,6 +126,11 @@ document.querySelector("#new-game").addEventListener("click", () => {
   render();
 });
 undoEl.addEventListener("click", undo);
+document.querySelector("#start").addEventListener("click", () => setIntroOpen(false));
+document.querySelector("#scoring").addEventListener("click", () => setIntroOpen(true));
+
+if (sessionStorage.getItem("carry-intro-seen") === "1") setIntroOpen(false);
+else setIntroOpen(true);
 
 render();
 
