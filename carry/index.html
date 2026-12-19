@@ -15,13 +15,18 @@
       </header>
 
       <div class="stats">
-        <div><span>Score</span><strong id="score">0</strong></div>
+        <div class="score-stat">
+          <span>Score</span>
+          <strong id="score">0</strong>
+          <span id="score-pop" class="score-pop" aria-hidden="true"></span>
+        </div>
         <div><span>Total</span><strong id="total">0</strong></div>
         <div><span>Moves</span><strong id="moves">0</strong></div>
       </div>
 
       <div class="actions">
         <button type="button" id="undo" class="secondary">Undo</button>
+        <button type="button" id="scoring" class="secondary">Scoring</button>
         <button type="button" id="new-game">New Game</button>
       </div>
 
@@ -29,6 +34,22 @@
       <p id="status" class="status">Swipe, or use the arrow keys.</p>
       <p id="log" class="log" aria-live="polite"></p>
     </main>
+
+    <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <div class="intro-card">
+        <p class="eyebrow">How you score</p>
+        <h2 id="intro-title">Pair tiles. Score the sum.</h2>
+        <ol>
+          <li>Swipe so tiles meet. Each pair adds its full sum to the score. <strong>4 + 3</strong> scores 7.</li>
+          <li>The leftover tile at the end does not score. A slide with no pair scores nothing.</li>
+          <li>A sum of 10 or more keeps the remainder and carries 1 toward the swipe. <strong>6 + 7</strong> becomes 3 and carries 1.</li>
+          <li>If that carry leaves the board, you score 1 more, and the ten is gone.</li>
+          <li>If the carry lands on the tile in front, that tile grows. Pair it later to score it again.</li>
+        </ol>
+        <p class="intro-tip">Bigger pairs score more. The same tile can score again if you grow it and pair it later.</p>
+        <button type="button" id="start">Play</button>
+      </div>
+    </div>
     <script type="module" src="app.js"></script>
   </body>
 </html>
