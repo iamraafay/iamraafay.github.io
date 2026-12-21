@@ -11,7 +11,7 @@
       <header>
         <p class="eyebrow"><a href="/">Mohammad Abdurraafay</a></p>
         <h1>Carry</h1>
-        <p class="lede">Swipe to slide. Touching tiles add. A sum of 10 or more keeps the remainder and carries 1 ahead.</p>
+        <p class="lede">Only equal tiles pair. Unlike tiles block. The run ends when no swipe can move.</p>
         <p class="context">A live product in the <a href="https://github.com/iamraafay/factory">public factory</a>.</p>
       </header>
 
@@ -59,15 +59,14 @@
     <div id="intro" class="intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
       <div class="intro-card">
         <p class="eyebrow">How you score</p>
-        <h2 id="intro-title">Pair tiles. Score the sum.</h2>
+        <h2 id="intro-title">Pair equal tiles. Score the sum.</h2>
         <ol>
-          <li>Swipe so tiles meet. Each pair adds its full sum to the score. <strong>4 + 3</strong> scores 7.</li>
-          <li>The leftover tile at the end does not score. A slide with no pair scores nothing.</li>
-          <li>A sum of 10 or more keeps the remainder and carries 1 toward the swipe. <strong>6 + 7</strong> becomes 3 and carries 1.</li>
-          <li>If that carry leaves the board, you score 1 more, and the ten is gone.</li>
-          <li>If the carry lands on the tile in front, that tile grows. Pair it later to score it again.</li>
+          <li>Only equal tiles pair. <strong>2 + 2</strong> scores 4. A 2 and a 3 block each other.</li>
+          <li>A slide with no pair scores nothing.</li>
+          <li>A sum of 10 or more keeps the remainder and carries 1. <strong>5 + 5</strong> becomes 0 and carries 1.</li>
+          <li>If that carry leaves the board, you score 1 more.</li>
+          <li>The run ends when no swipe can slide or pair a tile.</li>
         </ol>
-        <p class="intro-tip">Bigger pairs score more. The same tile can score again if you grow it and pair it later.</p>
         <button type="button" id="start">Play</button>
       </div>
     </div>

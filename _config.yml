@@ -35,3 +35,5 @@ exclude:
   - tags_generator.py
   - .claude/
   - README.md
+  - carry/engine.test.js
+  - carry/package.json
