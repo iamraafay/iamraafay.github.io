@@ -1,4 +1,4 @@
-import { canMove, cloneGrid, moveGrid, spawnTile, startGame } from "./engine.js";
+import { RULES, canMove, cloneGrid, moveGrid, spawnTile, startGame } from "./engine.js";
 
 const boardEl = document.querySelector("#board");
 const scoreEl = document.querySelector("#score");
@@ -37,7 +37,7 @@ function render(celebrate = false) {
   movesEl.textContent = String(moves);
   undoEl.disabled = history.length === 0;
   statusEl.textContent = game.over
-    ? "No swipe can change the board."
+    ? "Unlike tiles blocked every swipe."
     : "Swipe, or use the arrow keys.";
 }
 
@@ -56,19 +56,19 @@ function showScoreGain(amount) {
 function setIntroOpen(open) {
   introOpen = open;
   introEl.hidden = !open;
-  if (!open) sessionStorage.setItem("carry-intro-seen", "1");
+  if (!open) sessionStorage.setItem("carry-intro-seen-equals", "1");
 }
 
 function applyMove(direction) {
   if (introOpen || game.over) return;
-  const result = moveGrid(game.grid, direction);
+  const result = moveGrid(game.grid, direction, undefined, RULES.equals);
   if (!result.moved) return;
   history.push({ grid: cloneGrid(game.grid), score: game.score, moves, over: game.over });
   game.grid = result.grid;
   game.score += result.score;
   spawnTile(game.grid);
   moves += 1;
-  game.over = !canMove(game.grid);
+  game.over = !canMove(game.grid, undefined, RULES.equals);
   const carryNote = result.notes.length ? result.notes.join(" · ") : "Tiles slid.";
   logEl.textContent = carryNote;
   render(result.score > 0);
@@ -129,7 +129,7 @@ undoEl.addEventListener("click", undo);
 document.querySelector("#start").addEventListener("click", () => setIntroOpen(false));
 document.querySelector("#scoring").addEventListener("click", () => setIntroOpen(true));
 
-if (sessionStorage.getItem("carry-intro-seen") === "1") setIntroOpen(false);
+if (sessionStorage.getItem("carry-intro-seen-equals") === "1") setIntroOpen(false);
 else setIntroOpen(true);
 
 render();
@@ -137,7 +137,7 @@ render();
 window.carryDebug = {
   setBoard(values) {
     game.grid = values;
-    game.over = !canMove(game.grid);
+    game.over = !canMove(game.grid, undefined, RULES.equals);
     render();
   },
   move: applyMove,
