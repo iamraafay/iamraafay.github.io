@@ -52,6 +52,14 @@ h1 {
   line-height: 1.4;
 }
 
+.lede + .lede {
+  margin-top: 8px;
+}
+
+.how-to {
+  margin-top: 20px;
+}
+
 .context {
   margin: 8px 0 0;
   font-size: 14px;

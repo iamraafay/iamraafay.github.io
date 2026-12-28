@@ -1,18 +1,65 @@
+---
+permalink: /carry/
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Carry</title>
+    <title>Carry — Play a 2048-Style Number Puzzle Online</title>
+    <meta name="description" content="Play Carry online, a 2048-style number puzzle on a 4 by 4 board. Only equal tiles pair. When a pair sums to 10 or more, the remainder stays and 1 carries forward." />
+    <link rel="canonical" href="https://www.abdurraafay.com/carry/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mohammad Abdurraafay" />
+    <meta property="og:title" content="Carry — Play a 2048-Style Number Puzzle Online" />
+    <meta property="og:description" content="Play Carry online, a 2048-style number puzzle on a 4 by 4 board. Only equal tiles pair. When a pair sums to 10 or more, the remainder stays and 1 carries forward." />
+    <meta property="og:url" content="https://www.abdurraafay.com/carry/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@Raafay" />
+    <meta name="twitter:title" content="Carry — Play a 2048-Style Number Puzzle Online" />
+    <meta name="twitter:description" content="Play Carry online, a 2048-style number puzzle on a 4 by 4 board. Only equal tiles pair. When a pair sums to 10 or more, the remainder stays and 1 carries forward." />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Carry",
+        "url": "https://www.abdurraafay.com/carry/",
+        "description": "Play Carry online, a 2048-style number puzzle on a 4 by 4 board. Only equal tiles pair. When a pair sums to 10 or more, the remainder stays and 1 carries forward.",
+        "genre": ["Puzzle", "Number puzzle"],
+        "gamePlatform": "Web browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "playMode": "SinglePlayer",
+        "author": {
+          "@type": "Person",
+          "name": "Mohammad Abdurraafay",
+          "url": "https://www.abdurraafay.com/"
+        },
+        "publisher": {
+          "@type": "Person",
+          "name": "Mohammad Abdurraafay",
+          "url": "https://www.abdurraafay.com/"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/OnlineOnly"
+        }
+      }
+    </script>
   </head>
   <body>
     <main class="app">
       <header>
         <p class="eyebrow"><a href="/">Mohammad Abdurraafay</a></p>
         <h1>Carry</h1>
-        <p class="lede">Only equal tiles pair. Unlike tiles block. The run ends when no swipe can move.</p>
-        <p class="context">A live product in the <a href="https://github.com/iamraafay/factory">public factory</a>.</p>
+        <p class="lede">Play Carry online: a 2048-style number puzzle on a 4 by 4 board. Swipe to slide the tiles. Only equal tiles pair and score their sum.</p>
+        <p class="lede">Carry-1 rule: when a pair sums to 10 or more, the last digit stays and 1 carries to the next tile. If nothing is ahead, you score 1 extra. Unlike tiles block. The run ends when no swipe can move.</p>
       </header>
 
       <div class="stats">
@@ -34,6 +81,12 @@
       <div id="board" class="board" aria-label="Carry board"></div>
       <p id="status" class="status">Swipe, or use the arrow keys.</p>
       <p id="log" class="log" aria-live="polite"></p>
+
+      <section class="about how-to" aria-labelledby="how-to-title">
+        <p class="eyebrow">How Carry works</p>
+        <h2 id="how-to-title">Pair equals. Carry the 1.</h2>
+        <p>2 + 2 scores 4. A 2 and a 3 block each other. A slide with no pair scores nothing. 5 + 5 becomes 0 and carries 1. Keep going until unlike tiles block every swipe.</p>
+      </section>
 
       <footer class="about">
         <p class="eyebrow">Built in public</p>

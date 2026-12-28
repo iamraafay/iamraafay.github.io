@@ -148,13 +148,37 @@
   color: var(--text-muted);
 }
 
-// Homepage subtitle
+// Homepage title and subtitle
+.home-title {
+  font-family: $font-mono;
+  font-size: 28px;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+  margin: 0 0 12px;
+
+  @media screen and (max-width: $on-laptop) {
+    font-size: 24px;
+  }
+}
+
 .site-subtitle {
   font-family: $font-mono;
   font-size: 14px;
   color: var(--text-muted);
-  margin-bottom: 32px;
+  margin-bottom: 16px;
   .prompt { margin-right: 4px; }
+}
+
+.home-intro {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 40px;
 }
 
 // Page content
