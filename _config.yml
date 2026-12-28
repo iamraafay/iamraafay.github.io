@@ -1,18 +1,31 @@
 # Site settings
 title: Mohammad Abdurraafay
-author: abdurraafay
+tagline: Carry and indie apps
+author:
+  name: Mohammad Abdurraafay
+  twitter: Raafay
 email: sayhello@abdurraafay.com
 description: >-
-  Software Engineer building on Apple platforms. Writes about iOS, macOS,
-  visionOS, and building things with AI.
+  Indie software by Mohammad Abdurraafay. Play Carry, a 2048-style number
+  puzzle, in the browser, and follow notes on building apps.
 baseurl: ""
-url: "https://abdurraafay.com"
-twitter_username: mohdabdurraafay
+url: "https://www.abdurraafay.com"
+twitter_username: Raafay
+twitter:
+  username: Raafay
 github_username: iamraafay
 linkedin_username: mohdabdurraafay
 copyright: "Mohammad Abdurraafay"
 show_excerpts: true
 future: true
+logo: /favicon.ico
+
+social:
+  name: Mohammad Abdurraafay
+  links:
+    - https://github.com/iamraafay
+    - https://x.com/Raafay
+    - https://www.linkedin.com/in/mohdabdurraafay
 
 header_pages:
   - about.markdown
@@ -22,6 +35,7 @@ theme: minima
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude:
   - .sass-cache/
