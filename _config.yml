@@ -1,6 +1,5 @@
 # Site settings
 title: Mohammad Abdurraafay
-tagline: Carry and indie apps
 author:
   name: Mohammad Abdurraafay
   twitter: Raafay
@@ -8,6 +7,9 @@ email: sayhello@abdurraafay.com
 description: >-
   Indie software by Mohammad Abdurraafay. Play Carry, a 2048-style number
   puzzle, in the browser, and follow notes on building apps.
+footer_description: >-
+  Software Engineer building on Apple platforms. Writes about iOS, macOS,
+  visionOS, and building things with AI.
 baseurl: ""
 url: "https://www.abdurraafay.com"
 twitter_username: Raafay
