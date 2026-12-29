@@ -3,7 +3,7 @@
   <div class="wrapper">
     <div class="footer-col-wrapper">
       <div class="footer-col">
-        <p>{{ site.description | escape }}</p>
+        <p>{{ site.footer_description | default: site.description | escape }}</p>
         <p class="feed-subscribe">
           <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
         </p>
